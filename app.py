@@ -25,8 +25,7 @@ def load_sample_data():
           'Logistics',
           'Networking',
       ],
-      'max_contract_amount':,
-  })
+      'max_contract_amount':list((5000,1000,10000,2000,8000)),
 
   np.random.seed(42)
   random.seed(42)
