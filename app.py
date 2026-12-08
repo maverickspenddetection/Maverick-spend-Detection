@@ -8,7 +8,6 @@ import streamlit as st
 st.set_page_config(page_title='Maverick Spend Detector', layout='wide')
 
 
-# دالة توليد البيانات التجريبية تلقائياً
 @st.cache_data
 def load_sample_data():
   approved_vendors = pd.DataFrame({
@@ -90,7 +89,6 @@ st.markdown(
     ' والشذوذ المالي باستخدام الذكاء الاصطناعي.'
 )
 
-# الشريط الجانبي
 st.sidebar.header('📂 مصدر البيانات')
 use_sample = st.sidebar.checkbox('استخدام البيانات التجريبية', value=True)
 
@@ -108,11 +106,9 @@ else:
     st.info('يرجى رفع كلا الملفين من القائمة الجانبية للبدء.')
     st.stop()
 
-# تشغيل خوارزمية الكشف
 results_df = detect_maverick_spend(invoices_df, vendors_df)
 maverick_df = results_df[results_df['is_maverick'] == True]
 
-# المؤشرات الرئيسية
 total_spend = results_df['amount'].sum()
 maverick_spend = maverick_df['amount'].sum()
 maverick_pct = (maverick_spend / total_spend) * 100 if total_spend > 0 else 0
@@ -126,7 +122,6 @@ col4.metric('عدد الفواتير المخالفة', f'{violation_count} فا
 
 st.divider()
 
-# الرسوم البيانية
 chart_col1, chart_col2 = st.columns(2)
 
 with chart_col1:
@@ -151,7 +146,6 @@ with chart_col2:
 
 st.divider()
 
-# جدول الفواتير المخالفة
 st.subheader('🚨 تفاصيل الفواتير المخالفة المكتشفة')
 st.dataframe(
     maverick_df[[
@@ -166,7 +160,6 @@ st.dataframe(
     use_container_width=True,
 )
 
-# زر تحميل التقرير
 csv_data = maverick_df.to_csv(index=False).encode('utf-8-sig')
 st.download_button(
     label='📥 تحميل تقرير المخالفات (CSV)',
