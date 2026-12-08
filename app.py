@@ -10,21 +10,24 @@ st.set_page_config(page_title='Maverick Spend Detector', layout='wide')
 
 @st.cache_data
 def load_sample_data():
-  approved_vendors = pd.DataFrame({
-      'vendor_name': [
-          'Dell Technologies',
-          'Office Depot',
-          'AWS Cloud',
-          'DHL Express',
-          'Cisco Systems',
-      ],
-      'category': [
-          'IT',
-          'Office Supplies',
-          'Cloud',
-          'Logistics',
-          'Networking',
-      ],
+      approved_vendors = pd.DataFrame({
+        'vendor_name': [
+            'Dell Technologies',
+            'Office Depot',
+            'AWS Cloud',
+            'DHL Express',
+            'Cisco Systems',
+        ],
+        'category': [
+            'IT',
+            'Office Supplies',
+            'Cloud',
+            'Logistics',
+            'Networking',
+        ],
+        'max_contract_amount': list((5000, 1000, 10000, 2000, 8000)),
+    })
+
       'max_contract_amount':list((5000,1000,10000,2000,8000)),
 
   np.random.seed(42)
